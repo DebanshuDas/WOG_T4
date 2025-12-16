@@ -1,4 +1,5 @@
 
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -14,7 +15,7 @@ public class EnemyController : MonoBehaviour
     public float minX=-25.0f;
     public float minY=-25.0f;
     public float maxY=25.0f;
-
+    public Boolean isAttacking;
     private Vector2 playerDirr;
     public float followCounter=0.0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -37,9 +38,22 @@ public class EnemyController : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.CompareTag("PlayerDetectionZone"))
+        if(collision.CompareTag("PlayerDetectionZone")){
             playerDirr=(collision.transform.position-transform.position).normalized;
-        followCounter=0.5f;
+            followCounter=0.5f;
+        }
+        if(collision.CompareTag("HitZone")&&isAttacking)
+            collision.SendMessage("Hit");
+    }
+
+    void Hit()
+    {
+        
+    }
+
+    void HitEffectOver()
+    {
+        
     }
 
     private void EndAttack()

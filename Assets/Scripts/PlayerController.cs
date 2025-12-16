@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -11,7 +12,7 @@ public class PlayerController : MonoBehaviour
     private Animator anim;
     public float velFactor=0.05f;
     public Vector2 currDir;
-
+    public Boolean isAttacking;
     public float maxX=25.0f;
     public float minX=-25.0f;
     public float minY=-25.0f;
@@ -32,6 +33,12 @@ public class PlayerController : MonoBehaviour
         anim=gameObject.GetComponent<Animator>();
     }
 
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.CompareTag("HitZone")&&isAttacking)
+            collision.SendMessage("Hit");
+    }
+
     private void OnSprintStart(InputAction.CallbackContext context)
     {
         velFactor*=2;
@@ -40,12 +47,14 @@ public class PlayerController : MonoBehaviour
     private void OnAttackStart(InputAction.CallbackContext context)
     {
         anim.SetBool("isAttack",true);
+        isAttacking=true;
         Invoke("EndAttack",0.667f);
     }
 
     private void EndAttack()
     {
         anim.SetBool("isAttack",false);
+        isAttacking=false;
     }
 
     private void OnSprintEnd(InputAction.CallbackContext context)
